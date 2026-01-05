@@ -1,16 +1,16 @@
 'use client';
 
-import { Header } from '@/components/Header';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useMedico } from '@/hooks/useMedico';
-import { useParams } from 'next/navigation';
+import {Header} from '@/components/Header';
+import {Button} from '@/components/ui/button';
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
+import {Skeleton} from '@/components/ui/skeleton';
+import {useMedico} from '@/hooks/useMedico';
+import {useParams} from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Edit, Phone, Mail, Stethoscope, FileText, Calendar } from 'lucide-react';
-import { formatCPF, formatTelefone, formatDate } from '@/lib/utils';
-import { Papeis } from '@/types';
-import { RequireRole } from '@/components/RequireRole';
+import {ArrowLeft, Calendar, Edit, FileText, Mail, Phone, Stethoscope} from 'lucide-react';
+import {formatCPF, formatDate, formatTelefone} from '@/lib/utils';
+import {Papeis} from '@/types';
+import {RequireRole} from '@/components/RequireRole';
 
 export default function MedicoDetalhesPage() {
     const params = useParams();
@@ -20,6 +20,7 @@ export default function MedicoDetalhesPage() {
 
     if (isLoading) {
         return (
+            <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
             <div className="space-y-10 pb-12">
                 <Header title="Carregando médico..." />
                 <div className="space-y-6">
@@ -28,11 +29,13 @@ export default function MedicoDetalhesPage() {
                     <Skeleton className="h-48 w-full rounded-xl" />
                 </div>
             </div>
+        </RequireRole>
         );
     }
 
     if (isError || !medico) {
         return (
+            <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
             <div className="space-y-10 pb-12">
                 <Header title="Médico não encontrado" />
                 <Card className="border-red-200 bg-red-50">
@@ -47,11 +50,12 @@ export default function MedicoDetalhesPage() {
                     </CardContent>
                 </Card>
             </div>
+        </RequireRole>
         );
     }
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL]}>
+        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
             <div className="space-y-10 pb-12">
                 <Header
                     title={medico.nome}

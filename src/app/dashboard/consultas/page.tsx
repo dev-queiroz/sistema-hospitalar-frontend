@@ -1,16 +1,16 @@
 // src/app/dashboard/consultas/page.tsx
 'use client';
 
-import { DataTable } from '@/components/DataTable';
-import { Header } from '@/components/Header';
-import { Button } from '@/components/ui/button';
-import { Edit, Eye } from 'lucide-react';
+import {DataTable} from '@/components/DataTable';
+import {Header} from '@/components/Header';
+import {Button} from '@/components/ui/button';
+import {Edit, Eye} from 'lucide-react';
 import Link from 'next/link';
-import { useConsultas } from '@/hooks/useConsulta';
-import { formatDate } from '@/lib/utils';
-import { Consulta, Papeis } from '@/types';
-import { RequireRole } from '@/components/RequireRole';
-import { Skeleton } from '@/components/ui/skeleton';
+import {useConsultas} from '@/hooks/useConsulta';
+import {formatDate} from '@/lib/utils';
+import {Consulta, Papeis} from '@/types';
+import {RequireRole} from '@/components/RequireRole';
+import {Skeleton} from '@/components/ui/skeleton';
 
 export default function ConsultasPage() {
     const { data: consultas, isLoading } = useConsultas();
@@ -66,7 +66,7 @@ export default function ConsultasPage() {
     const totalConsultas = consultas?.length || 0;
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
+        <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-8">
                 <Header
                     title="Consultas"

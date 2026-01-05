@@ -1,3 +1,5 @@
+// src/types/relatorio-ia.ts
+
 export interface ResumoExecutivo {
     risco: 'Baixo' | 'Moderado' | 'Alto';
     conclusao: string;
@@ -32,4 +34,22 @@ export interface RelatorioIAResponse {
 export interface RelatoriosIAResponse {
     sucesso: boolean;
     relatorios: RelatorioIAItem[];
+}
+
+export function isRelatoriosResponse(
+    obj: any
+): obj is { sucesso: boolean; relatorios: RelatorioIAItem[] } {
+    return (
+        obj &&
+        typeof obj === 'object' &&
+        'sucesso' in obj &&
+        'relatorios' in obj &&
+        Array.isArray(obj.relatorios)
+    );
+}
+
+export function isTextoResponse(
+    obj: any
+): obj is { sucesso: boolean; texto: string } {
+    return obj && typeof obj === 'object' && 'texto' in obj && typeof obj.texto === 'string';
 }

@@ -14,6 +14,8 @@ import { ptBR } from 'date-fns/locale';
 import { useRelatorioIA } from '@/hooks/useIA';
 import { useParams } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
+import {RequireRole} from "@/components/RequireRole";
+import {Papeis} from "@/types";
 
 export default function RelatorioDetalhesPage() {
     const params = useParams();
@@ -28,6 +30,7 @@ export default function RelatorioDetalhesPage() {
     };
 
     if (isLoading) return (
+        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
         <div className="space-y-10 pb-12">
             <Header title="Carregando relatório..." />
             <Card className="border-l-4 border-l-purple-500">
@@ -44,9 +47,11 @@ export default function RelatorioDetalhesPage() {
                 </CardContent>
             </Card>
         </div>
+        </RequireRole>
     );
 
     if (isError || !relatorio) return (
+        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
         <div className="space-y-10 pb-12">
             <Header title="Erro" description="Detalhes do relatório" />
             <Card className="border-red-200 bg-red-50">
@@ -62,6 +67,7 @@ export default function RelatorioDetalhesPage() {
                 </CardContent>
             </Card>
         </div>
+        </RequireRole>
     );
 
     const config = getConfig(relatorio.tipo);
@@ -77,6 +83,7 @@ export default function RelatorioDetalhesPage() {
             'bg-red-100 text-red-800';
 
     return (
+        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
         <div className="space-y-10 pb-16">
             <Header
                 title="Relatório de Inteligência Artificial"
@@ -256,5 +263,6 @@ export default function RelatorioDetalhesPage() {
                 </CardContent>
             </Card>
         </div>
+        </RequireRole>
     );
 }

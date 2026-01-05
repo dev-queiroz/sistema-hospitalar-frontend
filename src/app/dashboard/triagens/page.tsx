@@ -45,7 +45,7 @@ export default function TriagensPage() {
         },
         {
             header: 'Data/Hora',
-            accessor: (item: Triagem) => formatDate(item.data_triagem),
+            accessor: (item: Triagem) => formatDate(item.createdAt),
         },
         {
             header: 'Classificação de Risco',
@@ -79,7 +79,7 @@ export default function TriagensPage() {
     const totalTriagens = triagens?.length || 0;
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.ENFERMEIRO, Papeis.MEDICO]}>
+        <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-8">
                 <Header
                     title="Triagens"

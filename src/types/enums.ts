@@ -1,6 +1,5 @@
 // src/types/enums.ts
 export enum Papeis {
-    SELECIONE = 'SELECIONE',
     ADMINISTRADOR_PRINCIPAL = 'ADMINISTRADOR_PRINCIPAL',
     MEDICO = 'MEDICO',
     ENFERMEIRO = 'ENFERMEIRO',
@@ -18,7 +17,6 @@ export const GrupoRisco = {
 } as const;
 
 export enum NivelGravidade {
-    SELECIONE = 'SELECIONE',
     VERMELHO = 'VERMELHO',
     LARANJA = 'LARANJA',
     AMARELO = 'AMARELO',
@@ -27,14 +25,12 @@ export enum NivelGravidade {
 }
 
 export enum Sexo {
-    SELECIONE = 'SELECIONE',
     MASCULINO = 'MASCULINO',
     FEMININO = 'FEMININO',
     OUTRO = 'OUTRO',
 }
 
 export enum RacaCor {
-    SELECIONE = 'SELECIONE',
     BRANCA = 'BRANCA',
     PRETA = 'PRETA',
     PARDA = 'PARDA',
@@ -44,7 +40,6 @@ export enum RacaCor {
 }
 
 export enum Escolaridade {
-    SELECIONE = 'SELECIONE',
     FUNDAMENTAL = 'FUNDAMENTAL',
     MEDIO = 'MEDIO',
     SUPERIOR = 'SUPERIOR',
@@ -53,7 +48,6 @@ export enum Escolaridade {
 }
 
 export enum TipoUnidadeSaude {
-    SELECIONE = 'SELECIONE',
     HOSPITAL = 'HOSPITAL',
     UPA = 'UPA',
     UBS = 'UBS',

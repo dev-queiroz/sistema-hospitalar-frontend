@@ -20,6 +20,7 @@ export default function PrescricaoDetalhesPage() {
 
     if (isLoading) {
         return (
+            <RequireRole allowedRoles={[Papeis.ENFERMEIRO, Papeis.MEDICO]}>
             <div className="space-y-10 pb-12">
                 <Header title="Carregando prescrição..." />
                 <div className="space-y-6">
@@ -28,11 +29,13 @@ export default function PrescricaoDetalhesPage() {
                     <Skeleton className="h-48 w-full rounded-xl" />
                 </div>
             </div>
+        </RequireRole>
         );
     }
 
     if (isError || !prescricao) {
         return (
+            <RequireRole allowedRoles={[Papeis.ENFERMEIRO, Papeis.MEDICO]}>
             <div className="space-y-10 pb-12">
                 <Header title="Prescrição não encontrada" />
                 <Card className="border-red-200 bg-red-50">
@@ -47,11 +50,12 @@ export default function PrescricaoDetalhesPage() {
                     </CardContent>
                 </Card>
             </div>
+        </RequireRole>
         );
     }
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
+        <RequireRole allowedRoles={[Papeis.ENFERMEIRO, Papeis.MEDICO]}>
             <div className="space-y-10 pb-12">
                 <Header
                     title={`Prescrição #${prescricao.id.slice(0, 8)}`}

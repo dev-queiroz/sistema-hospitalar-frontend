@@ -12,16 +12,66 @@ import { logoutAction } from "@/lib/auth";
 import {useQueryClient} from "@tanstack/react-query";
 
 const menuItems = [
-    { href: '/dashboard', label: 'Dashboard', icon: Home, roles: ['ADMINISTRADOR_PRINCIPAL', 'MEDICO', 'ENFERMEIRO'] },
-    { href: '/dashboard/pacientes', label: 'Pacientes', icon: Users, roles: ['ADMINISTRADOR_PRINCIPAL', 'MEDICO', 'ENFERMEIRO'] },
-    { href: '/dashboard/consultas', label: 'Consultas', icon: ClipboardList, roles: ['ADMINISTRADOR_PRINCIPAL', 'MEDICO'] },
-    { href: '/dashboard/triagens', label: 'Triagens', icon: Activity, roles: ['ADMINISTRADOR_PRINCIPAL', 'MEDICO', 'ENFERMEIRO'] },
-    { href: '/dashboard/prescricoes', label: 'Prescrições', icon: Pill, roles: ['ADMINISTRADOR_PRINCIPAL', 'MEDICO'] },
-    { href: '/dashboard/prontuarios', label: 'Prontuários', icon: FileText, roles: ['ADMINISTRADOR_PRINCIPAL', 'MEDICO', 'ENFERMEIRO'] },
-    { href: '/dashboard/medicos', label: 'Médicos', icon: Stethoscope, roles: ['ADMINISTRADOR_PRINCIPAL'] },
-    { href: '/dashboard/enfermeiros', label: 'Enfermeiros', icon: UserPlus, roles: ['ADMINISTRADOR_PRINCIPAL'] },
-    { href: '/dashboard/unidades', label: 'Unidades de Saúde', icon: Building2, roles: ['ADMINISTRADOR_PRINCIPAL'] },
-    { href: '/dashboard/ia', label: 'Inteligência Artificial', icon: Brain, roles: ['ADMINISTRADOR_PRINCIPAL', 'MEDICO'] },
+    {
+        href: '/dashboard',
+        label: 'Dashboard',
+        icon: Home,
+        roles: [Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO, Papeis.ENFERMEIRO],
+    },
+    {
+        href: '/dashboard/pacientes',
+        label: 'Pacientes',
+        icon: Users,
+        roles: [Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO, Papeis.ENFERMEIRO],
+    },
+    {
+        href: '/dashboard/consultas',
+        label: 'Consultas',
+        icon: ClipboardList,
+        roles: [Papeis.MEDICO],
+    },
+    {
+        href: '/dashboard/triagens',
+        label: 'Triagens',
+        icon: Activity,
+        roles: [Papeis.ENFERMEIRO],
+    },
+    {
+        href: '/dashboard/prescricoes',
+        label: 'Prescrições',
+        icon: Pill,
+        roles: [Papeis.MEDICO],
+    },
+    {
+        href: '/dashboard/prontuarios',
+        label: 'Prontuários',
+        icon: FileText,
+        roles: [Papeis.MEDICO, Papeis.ENFERMEIRO],
+    },
+    {
+        href: '/dashboard/medicos',
+        label: 'Médicos',
+        icon: Stethoscope,
+        roles: [Papeis.ADMINISTRADOR_PRINCIPAL],
+    },
+    {
+        href: '/dashboard/enfermeiros',
+        label: 'Enfermeiros',
+        icon: UserPlus,
+        roles: [Papeis.ADMINISTRADOR_PRINCIPAL],
+    },
+    {
+        href: '/dashboard/unidades',
+        label: 'Unidades de Saúde',
+        icon: Building2,
+        roles: [Papeis.ADMINISTRADOR_PRINCIPAL],
+    },
+    {
+        href: '/dashboard/ia',
+        label: 'Inteligência Artificial',
+        icon: Brain,
+        roles: [Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO],
+    },
 ];
 
 interface SidebarProps {

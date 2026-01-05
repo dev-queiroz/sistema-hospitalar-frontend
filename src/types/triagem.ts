@@ -14,7 +14,7 @@ export interface SinaisVitais {
 
 export interface Triagem {
     id: string;
-    data_triagem: string;
+    createdAt: string;
     pacienteId: string;
     enfermeiroId: string;
     unidadeSaudeId: string;

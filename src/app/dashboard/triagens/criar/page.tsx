@@ -69,23 +69,27 @@ export default function CriarTriagemPage() {
 
     if (loadingUser) {
         return (
+            <RequireRole allowedRoles={[Papeis.ENFERMEIRO]}>
             <div className="flex items-center justify-center h-screen">
                 <div className="text-center space-y-4">
                     <Activity className="h-12 w-12 animate-pulse text-blue-600 mx-auto" />
                     <p className="text-lg text-muted-foreground">Carregando perfil do enfermeiro...</p>
                 </div>
             </div>
+            </RequireRole>
         );
     }
 
     if (!user) {
         return (
+            <RequireRole allowedRoles={[Papeis.ENFERMEIRO]}>
             <div className="flex items-center justify-center h-screen">
                 <div className="text-center space-y-4">
                     <AlertCircle className="h-12 w-12 text-red-600 mx-auto" />
                     <p className="text-lg text-red-600">Erro: usuário não autenticado</p>
                 </div>
             </div>
+            </RequireRole>
         );
     }
 

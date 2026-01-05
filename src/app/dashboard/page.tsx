@@ -30,7 +30,6 @@ export default function DashboardPage() {
 
     const isLoading = loadingPacientes || loadingConsultas || loadingTriagens || loadingRelatorios;
 
-    const isAdmin = user?.papel === 'ADMINISTRADOR_PRINCIPAL';
     const isMedico = user?.papel === 'MEDICO';
     const isEnfermeiro = user?.papel === 'ENFERMEIRO';
 
@@ -124,7 +123,7 @@ export default function DashboardPage() {
 
             {/* Ações rápidas */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                {(isAdmin || isEnfermeiro) && (
+                {(isEnfermeiro) && (
                     <Link href="/dashboard/pacientes/criar">
                         <Button variant="outline" className="w-full h-32 flex flex-col gap-4 py-8 hover:shadow-2xl hover:border-blue-400 transition-all">
                             <Users className="h-14 w-14 text-blue-600" />

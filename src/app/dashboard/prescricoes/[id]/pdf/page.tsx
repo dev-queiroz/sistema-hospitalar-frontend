@@ -35,7 +35,7 @@ export default function PrescricaoPDFPage({ params }: Props) {
         doc.setFontSize(12);
         doc.text(`Paciente: ${prescricao?.paciente_nome || 'Não informado'}`, 20, 65);
         doc.text(`Médico: ${prescricao?.medico_nome || 'Não informado'}`, 20, 75);
-        doc.text(`Data: ${formatDate(prescricao!.detalhes_prescricao)}`, 20, 85);
+        doc.text(`Data: ${formatDate(prescricao!.detalhesPrescricao)}`, 20, 85);
         if (prescricao?.cid10) {
             doc.text(`CID-10: ${prescricao.cid10}`, 20, 95);
         }
@@ -44,7 +44,7 @@ export default function PrescricaoPDFPage({ params }: Props) {
         doc.setFontSize(14);
         doc.text('Prescrição:', 20, 115);
         doc.setFontSize(12);
-        const splitText = doc.splitTextToSize(prescricao?.detalhes_prescricao || 'Sem prescrição registrada', 170);
+        const splitText = doc.splitTextToSize(prescricao?.detalhesPrescricao || 'Sem prescrição registrada', 170);
         doc.text(splitText, 20, 125);
 
         // Rodapé com assinatura
@@ -75,7 +75,7 @@ export default function PrescricaoPDFPage({ params }: Props) {
                 <CardContent className="space-y-6">
                     <div className="bg-muted/30 border rounded-lg p-6">
                         <p className="whitespace-pre-wrap text-lg leading-relaxed">
-                            {prescricao.detalhes_prescricao}
+                            {prescricao.detalhesPrescricao}
                         </p>
                         {prescricao.cid10 && (
                             <p className="mt-4 text-sm font-medium">

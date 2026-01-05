@@ -10,7 +10,7 @@ import { RequireRole } from '@/components/RequireRole';
 
 export default function IAPage() {
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO, Papeis.ENFERMEIRO]}>
+        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
             <div className="space-y-16 py-12">
                 <div className="text-center space-y-6">
                     <div className="inline-flex items-center gap-3 rounded-full bg-purple-100 px-5 py-2.5 text-purple-800 shadow-sm">
@@ -63,7 +63,7 @@ export default function IAPage() {
                         </CardHeader>
                         <CardContent className="pt-4">
                             <Button asChild size="lg" className="w-full font-semibold bg-blue-600 hover:bg-blue-700 shadow-md">
-                                <Link href="/dashboard/ia/recorrente">
+                                <Link href="/dashboard/ia/recorrente/selecionar">
                                     Selecionar Paciente
                                 </Link>
                             </Button>

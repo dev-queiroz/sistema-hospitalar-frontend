@@ -37,9 +37,9 @@ export default function CriarEnfermeiroPage() {
             cpf: '',
             cns: '',
             dataNascimento: '',
-            sexo: Sexo.SELECIONE,
-            racaCor: RacaCor.SELECIONE,
-            escolaridade: Escolaridade.SELECIONE,
+            sexo: Sexo.OUTRO,
+            racaCor: RacaCor.NAO_DECLARADO,
+            escolaridade: Escolaridade.SEM_ESCOLARIDADE,
             endereco: {
                 logradouro: '',
                 numero: '',

@@ -58,7 +58,7 @@ export default function PrescricoesPage() {
     const totalPrescricoes = prescricoes?.length || 0;
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO]}>
+        <RequireRole allowedRoles={[Papeis.ENFERMEIRO, Papeis.MEDICO]}>
             <div className="space-y-10 pb-8">
                 <Header
                     title="Prescrições"

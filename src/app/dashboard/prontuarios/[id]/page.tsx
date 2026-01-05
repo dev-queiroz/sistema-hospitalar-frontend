@@ -20,6 +20,7 @@ export default function ProntuarioDetalhesPage() {
 
     if (isLoading) {
         return (
+            <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-12">
                 <Header title="Carregando prontuário..." />
                 <div className="space-y-6">
@@ -28,11 +29,13 @@ export default function ProntuarioDetalhesPage() {
                     <Skeleton className="h-48 w-full rounded-xl" />
                 </div>
             </div>
+            </RequireRole>
         );
     }
 
     if (isError || !prontuario) {
         return (
+            <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-12">
                 <Header title="Prontuário não encontrado" />
                 <Card className="border-red-200 bg-red-50">
@@ -47,11 +50,12 @@ export default function ProntuarioDetalhesPage() {
                     </CardContent>
                 </Card>
             </div>
+            </RequireRole>
         );
     }
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO, Papeis.ENFERMEIRO]}>
+        <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-12">
                 <Header
                     title={`Prontuário Clínico #${prontuario.id.slice(0, 8)}`}

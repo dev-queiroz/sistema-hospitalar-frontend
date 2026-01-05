@@ -37,6 +37,7 @@ export default function UnidadeDetalhesPage() {
 
     if (loadingUnidade || loadingFuncionarios) {
         return (
+            <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL]}>
             <div className="space-y-10 pb-12">
                 <Header title="Carregando unidade..." />
                 <div className="space-y-6">
@@ -45,11 +46,13 @@ export default function UnidadeDetalhesPage() {
                     <Skeleton className="h-48 w-full rounded-xl" />
                 </div>
             </div>
+            </RequireRole>
         );
     }
 
     if (!unidade) {
         return (
+            <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL]}>
             <div className="space-y-10 pb-12">
                 <Header title="Unidade não encontrada" />
                 <Card className="border-red-200 bg-red-50">
@@ -64,6 +67,7 @@ export default function UnidadeDetalhesPage() {
                     </CardContent>
                 </Card>
             </div>
+            </RequireRole>
         );
     }
 

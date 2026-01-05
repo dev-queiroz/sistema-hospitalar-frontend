@@ -9,7 +9,7 @@ export const CreateProntuarioSchema = z.object({
 });
 
 export const UpdateProntuarioSchema = z.object({
-    descricao: z.string().min(10, 'Descrição deve ter pelo menos 10 caracteres').optional(),
+    descricao: z.string().min(10).optional(),
     cid10: z.string().regex(/^[A-Z]\d{2}(\.\d{1,2})?$/, 'CID-10 inválido').optional(),
 });
 

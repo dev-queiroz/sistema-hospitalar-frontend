@@ -1,16 +1,16 @@
 'use client';
 
-import { Header } from '@/components/Header';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useEnfermeiro } from '@/hooks/useEnfermeiro';
-import { useParams } from 'next/navigation';
+import {Header} from '@/components/Header';
+import {Button} from '@/components/ui/button';
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
+import {Skeleton} from '@/components/ui/skeleton';
+import {useEnfermeiro} from '@/hooks/useEnfermeiro';
+import {useParams} from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Edit, Phone, Mail, UserPlus, FileText, Calendar } from 'lucide-react';
-import { formatCPF, formatTelefone, formatDate } from '@/lib/utils';
-import { Papeis } from '@/types';
-import { RequireRole } from '@/components/RequireRole';
+import {ArrowLeft, Calendar, Edit, FileText, Mail, Phone, UserPlus} from 'lucide-react';
+import {formatCPF, formatDate, formatTelefone} from '@/lib/utils';
+import {Papeis} from '@/types';
+import {RequireRole} from '@/components/RequireRole';
 
 export default function EnfermeiroDetalhesPage() {
     const params = useParams();
@@ -51,7 +51,7 @@ export default function EnfermeiroDetalhesPage() {
     }
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL]}>
+        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-12">
                 <Header
                     title={enfermeiro.nome}

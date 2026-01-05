@@ -30,8 +30,22 @@ export const CreateMedicoSchema = z.object({
 
 export const UpdateMedicoSchema = z.object({
     nome: z.string().min(3).optional(),
+    telefone: z.string().regex(/^\d{10,11}$/).optional(),
+    email: z.string().email().or(z.literal('')).optional(),
     crm: z.string().regex(/^\d{5,6}-[A-Z]{2}$/).optional(),
-    dataContratacao: z.string().date().optional(),
+    dataNascimento: z.string().optional(),
+    dataContratacao: z.string().optional(),
+    sexo: z.nativeEnum(Sexo).optional(),
+    racaCor: z.nativeEnum(RacaCor).optional(),
+    escolaridade: z.nativeEnum(Escolaridade).optional(),
+    endereco: z.object({
+        logradouro: z.string().optional(),
+        numero: z.string().optional(),
+        bairro: z.string().optional(),
+        cidade: z.string().optional(),
+        estado: z.string().length(2).optional(),
+        cep: z.string().regex(/^\d{8}$/).optional(),
+    }).optional(),
 });
 
 export type CreateMedicoInput = z.infer<typeof CreateMedicoSchema>;

@@ -10,7 +10,7 @@ export const CreateConsultaSchema = z.object({
 
 export const UpdateConsultaSchema = z.object({
     observacoes: z.string().min(10).optional(),
-    cid10: z.string().regex(/^[A-Z]\d{2}(\.\d{1,2})?$/).optional(),
+    cid10: z.string().regex(/^[A-Z]\d{2}(\.\d{1,2})?$/, 'CID-10 inválido').optional(),
 });
 
 export type CreateConsultaInput = z.infer<typeof CreateConsultaSchema>;

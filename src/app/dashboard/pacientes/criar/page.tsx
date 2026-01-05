@@ -86,7 +86,7 @@ export default function CriarPacientePage() {
     }
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.ENFERMEIRO]}>
+        <RequireRole allowedRoles={[Papeis.ENFERMEIRO]}>
             <div className="max-w-5xl mx-auto space-y-12 py-8">
                 {/* Hero */}
                 <div className="text-center space-y-4">

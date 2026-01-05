@@ -36,6 +36,7 @@ export default function TriagemDetalhesPage() {
 
     if (isLoading) {
         return (
+            <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-12">
                 <Header title="Carregando triagem..." />
                 <div className="space-y-6">
@@ -44,11 +45,13 @@ export default function TriagemDetalhesPage() {
                     <Skeleton className="h-48 w-full rounded-xl" />
                 </div>
             </div>
+            </RequireRole>
         );
     }
 
     if (isError || !triagem) {
         return (
+            <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-12">
                 <Header title="Triagem não encontrada" />
                 <Card className="border-red-200 bg-red-50">
@@ -63,15 +66,16 @@ export default function TriagemDetalhesPage() {
                     </CardContent>
                 </Card>
             </div>
+            </RequireRole>
         );
     }
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.ENFERMEIRO]}>
+        <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-12">
                 <Header
                     title={`Triagem #${triagem.id.slice(0, 8)}`}
-                    description={formatDate(triagem.data_triagem)}
+                    description={formatDate(triagem.createdAt)}
                     actionLabel="Voltar"
                     actionHref="/dashboard/triagens"
                 />
@@ -121,7 +125,7 @@ export default function TriagemDetalhesPage() {
                             </CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <p className="text-xl font-semibold">{formatDate(triagem.data_triagem)}</p>
+                            <p className="text-xl font-semibold">{formatDate(triagem.createdAt)}</p>
                         </CardContent>
                     </Card>
                 </div>

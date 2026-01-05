@@ -65,7 +65,7 @@ export default function ProntuariosPage() {
     const totalProntuarios = prontuarios?.length || 0;
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO, Papeis.ENFERMEIRO]}>
+        <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
             <div className="space-y-10 pb-8">
                 <Header
                     title="Prontuários Clínicos"

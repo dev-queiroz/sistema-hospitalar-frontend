@@ -1,25 +1,25 @@
 // src/app/dashboard/prontuarios/criar/page.tsx
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { useCreateProntuario } from '@/hooks/useProntuario';
-import { usePacientes } from '@/hooks/usePaciente';
-import { useCurrentUser } from '@/hooks/useAuth';
-import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Header } from '@/components/Header';
-import { CreateProntuarioSchema } from '@/schemas/prontuario';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {useForm} from 'react-hook-form';
+import {z} from 'zod';
+import {useCreateProntuario} from '@/hooks/useProntuario';
+import {usePacientes} from '@/hooks/usePaciente';
+import {useCurrentUser} from '@/hooks/useAuth';
+import {toast} from 'sonner';
+import {Button} from '@/components/ui/button';
+import {Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from '@/components/ui/form';
+import {Input} from '@/components/ui/input';
+import {Textarea} from '@/components/ui/textarea';
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/components/ui/select';
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
+import {Header} from '@/components/Header';
+import {CreateProntuarioSchema} from '@/schemas/prontuario';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { RequireRole } from "@/components/RequireRole";
+import {useRouter} from 'next/navigation';
+import {useEffect} from 'react';
+import {RequireRole} from "@/components/RequireRole";
 import {Papeis} from "@/types";
 
 export default function CriarProntuarioPage() {
@@ -59,7 +59,7 @@ export default function CriarProntuarioPage() {
     if (!user) return <div className="text-center py-12 text-red-600">Erro: usuário não autenticado</div>;
 
     return (
-        <RequireRole allowedRoles={[Papeis.ADMINISTRADOR_PRINCIPAL, Papeis.MEDICO, Papeis.ENFERMEIRO]}>
+        <RequireRole allowedRoles={[Papeis.MEDICO, Papeis.ENFERMEIRO]}>
         <div className="space-y-8">
             <Header title="Novo Prontuário" description="Registre uma nova entrada no prontuário clínico" />
 
