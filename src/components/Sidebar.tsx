@@ -106,7 +106,7 @@ export function Sidebar({ role, currentPath }: SidebarProps) {
             <div className="p-6 border-b border-blue-800">
                 <div className="flex items-center gap-3">
                     <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
-                        <Brain className="w-8 h-8 text-white" />
+                        <Brain className="w-6 h-6 text-white" />
                     </div>
                     <div>
                         <h1 className="text-xl font-bold">Hospital IA</h1>
