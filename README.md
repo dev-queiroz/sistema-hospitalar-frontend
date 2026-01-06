@@ -1,36 +1,272 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sistema Hospitalar — Frontend
 
-## Getting Started
+Frontend do **Sistema Hospitalar**, uma aplicação web moderna e robusta construída com **Next.js 14 (App Router)** e **TypeScript**, focada em performance, segurança e escalabilidade.
 
-First, run the development server:
+O sistema consome a API RESTful do backend e entrega uma interface clara, responsiva e segura para **administradores principais, médicos e enfermeiros**, com controle de acesso rigoroso por papéis (RBAC).
+
+---
+
+## 📌 Informações Gerais
+
+- **Versão:** 1.0.0
+- **Data:** 05 de Janeiro de 2026
+- **Frontend:** http://localhost:3001
+- **Backend:** http://localhost:3000
+- **Autor:** Douglas Queiroz (Full Stack)
+
+---
+
+## 🚀 Funcionalidades Principais
+
+### 🔐 Autenticação e Segurança
+
+- Login com JWT (via cookies)
+- Recuperação de senha
+- Criação do primeiro administrador
+- Controle de acesso baseado em papéis (RBAC)
+
+### 👥 Papéis do Sistema
+
+- `ADMINISTRADOR_PRINCIPAL`
+- `MEDICO`
+- `ENFERMEIRO`
+
+### 📊 Dashboard
+
+- Métricas em tempo real
+- Pacientes cadastrados
+- Consultas do dia
+- Triagens críticas
+- Último relatório de IA gerado
+
+### 🧍 Gestão de Pacientes
+
+- Listagem completa
+- Criação, edição e visualização
+- Detalhes clínicos e grupos de risco
+
+### 🩺 Consultas
+
+- Criação, edição e listagem
+- Visualização detalhada
+- Acesso restrito a médicos e administradores
+
+### 💊 Prescrições
+
+- Criação e edição (médicos)
+- Visualização
+- Download em PDF
+
+### 📁 Prontuários
+
+- Registro clínico
+- Edição e visualização
+- Exportação em PDF
+- Acesso para todos os profissionais clínicos
+
+### 🚑 Triagens
+
+- Criação e edição (enfermeiros)
+- Classificação automática de risco
+- Listagem por unidade
+
+### 🏥 Profissionais e Unidades
+
+Gerenciamento exclusivo do administrador principal:
+
+- Médicos
+- Enfermeiros
+- Unidades de saúde
+
+### 🤖 Inteligência Artificial
+
+**Disponível para administradores e médicos**
+
+- Relatório de surto respiratório (global ou por unidade)
+- Análise de paciente recorrente
+- Análise de triagens por unidade
+- Histórico completo de relatórios gerados
+- Relatórios renderizados em Markdown
+
+### 🎨 Interface
+
+- Design moderno e responsivo
+- Cards interativos
+- Animações sutis
+- Dark mode parcial
+
+---
+
+## 🛠 Tecnologias Utilizadas
+
+- **Framework:** Next.js 14 (App Router)
+- **Linguagem:** TypeScript
+- **Estilização:** Tailwind CSS + Shadcn/ui
+- **Formulários:** React Hook Form + Zod
+- **Estado e Cache:** TanStack Query (React Query)
+- **Ícones:** Lucide React
+- **Autenticação:** JWT + Cookies
+- **Markdown:** React-Markdown + remark-gfm
+- **Outros:** Sonner, clsx, tailwind-merge, date-fns
+
+---
+
+## 📋 Pré-requisitos
+
+- Node.js **v18 ou superior**
+- Backend rodando em: http://localhost:3000
+
+---
+
+## ⚙️ Instalação e Execução
+
+### 1️⃣ Clonar o repositório
+
+```bash
+git clone https://github.com/seu-usuario/sistema-hospitalar.git
+cd sistema-hospitalar/frontend
+```
+
+### 2️⃣ Instalar dependências
+
+```bash
+npm install
+# ou
+yarn install
+# ou
+pnpm install
+```
+
+### 3️⃣ Configurar variáveis de ambiente
+
+Crie um arquivo `.env.local` baseado no `.env.example`:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+```
+
+### 4️⃣ Rodar em desenvolvimento
 
 ```bash
 npm run dev
-# or
+# ou
 yarn dev
-# or
+# ou
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Acesse:** http://localhost:3001
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏗 Build e Produção
 
-## Learn More
+```bash
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Estrutura de Pastas (Principais)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/                      # App Router
+│   ├── dashboard/            # Área protegida
+│   │   ├── pacientes/
+│   │   ├── consultas/
+│   │   ├── prescricoes/
+│   │   ├── prontuarios/
+│   │   ├── triagens/
+│   │   ├── medicos/
+│   │   ├── enfermeiros/
+│   │   ├── unidades/
+│   │   └── ia/               # Inteligência Artificial
+│   ├── login/
+│   ├── register-admin/
+│   ├── forgot-password/
+│   └── layout.tsx
+├── components/               # Componentes reutilizáveis
+│   ├── ui/                   # Shadcn/ui
+│   ├── Header.tsx
+│   ├── Sidebar.tsx
+│   ├── RequireRole.tsx
+│   └── DataTable.tsx
+├── hooks/                    # Custom hooks
+├── lib/                      # Utilitários
+├── schemas/                  # Schemas Zod
+├── services/                 # Serviços (API, IA, Auth)
+├── types/                    # Tipos TypeScript
+└── queries/                  # TanStack Query
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔒 Rotas Protegidas (RequireRole)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Admin + Médico + Enfermeiro
+- `/dashboard`
+- `/dashboard/pacientes`
+- `/dashboard/prontuarios`
+
+### Admin + Médico
+- `/dashboard/consultas`
+- `/dashboard/prescricoes`
+- `/dashboard/ia`
+
+### Apenas Admin
+- `/dashboard/medicos`
+- `/dashboard/enfermeiros`
+- `/dashboard/unidades`
+
+### Apenas Enfermeiro
+- `/dashboard/triagens`
+
+---
+
+## ☁️ Deploy
+
+### Vercel (Recomendado)
+
+1. Conecte o repositório ao Vercel
+2. Configure a variável de ambiente:
+   ```
+   NEXT_PUBLIC_API_URL
+   ```
+3. Deploy automático a cada `git push`
+
+### Alternativas
+
+- Render
+- Netlify
+- Railway
+
+---
+
+## 🤝 Contribuição
+
+1. Fork o repositório
+2. Crie uma branch:
+   ```bash
+   git checkout -b feature/nova-funcionalidade
+   ```
+3. Commit suas mudanças:
+   ```bash
+   git commit -m "feat: descrição clara"
+   ```
+4. Push e abra um Pull Request
+
+---
+
+## 📄 Licença
+
+**Apache License 2.0**
+
+---
+
+## 📞 Contato
+
+[Douglas Queiroz — Full Stack Developer](mailto:queirozdouglas466@gmail.com)
+
+Para dúvidas ou sugestões sobre o projeto, utilize a seção de Issues no GitHub.
